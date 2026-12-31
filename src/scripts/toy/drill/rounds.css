@@ -1,0 +1,18 @@
+.drill .round-outcome{
+  position:absolute;inset:auto 0;top:24%;margin-inline:auto;width:min(94%,38em);
+  display:grid;justify-items:center;gap:.25em;padding:1em .3em;
+  text-align:center;letter-spacing:.05em;pointer-events:none;
+  color:#f9fbff;text-shadow:0 2px 4px #0008;
+  background:linear-gradient(90deg,transparent,#0b1727df 28%,#0b1727e8 72%,transparent);
+}
+.drill .round-outcome[hidden]{display:none}
+.drill .round-outcome strong{font-size:1.65em;line-height:1.18;color:#a8e0ff}
+.drill .round-outcome[data-side=infected] strong{color:#ffb182}
+.drill .round-outcome b{font-variant-numeric:tabular-nums;font-size:1.1em}
+.drill .round-outcome small{color:#c3d1df;font-size:.87em}
+.drill.intermission :is(.banner,.notice,.hit,.callout,.cross,.threat,.focus-enemy){visibility:hidden}
+.drill.park .hud .tally:not(.solo)>div:nth-child(2) span{letter-spacing:.06em;white-space:nowrap}
+.drill.park .hud .tally:not(.solo)>div:not(:nth-child(2))>span{font-size:.79em;white-space:nowrap;letter-spacing:0}
+.drill.park .hud .tally:not(.solo)>div:nth-child(3) strong{order:0}
+.drill .panel .result{white-space:pre-line;font-variant-numeric:tabular-nums}
+@media(max-height:480px){.drill .round-outcome{font-size:12px;top:26%;padding:.64em .24em}}

@@ -1,0 +1,16 @@
+/node_modules/
+/dist/
+/dist.json
+/.qa/
+/.cache/
+*.log
+*.zip
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

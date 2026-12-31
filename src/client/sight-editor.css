@@ -1,0 +1,150 @@
+#settings-menu .config-scroll .sight-panel.sight-panel {
+ --sx-accent:#9edfff;
+ --sx-height:clamp(45px,5.7dvh,58px);
+ --sx-label:clamp(72px,7.4vw,115px);
+ --sx-ink:#eaf5fc;
+ --sx-type:clamp(14px,1.06vw,17px);
+ color:var(--sx-ink);
+}
+#settings-menu .config-scroll:has(>.sight-panel:not([hidden])) {
+ padding:0 max(3vw,calc((100vw - 1270px) / 2)) 24px;
+ scroll-padding:12px;
+}
+#settings-menu .config-scroll>.sight-panel.sight-panel:not([hidden]) {
+ display:grid;
+ grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);
+ align-items:start;
+ gap:clamp(16px,3vw,42px);
+ padding:clamp(8px,2vh,24px) 0 20px;
+ background:transparent;
+}
+#settings-menu .sight-left {position:sticky;top:10px;min-width:0;z-index:3;align-self:start}
+#settings-menu .config-scroll .sight-panel .sight-right {min-width:0}
+#settings-menu .config-scroll .sight-panel.sight-panel .sight-left .crosshair-preview {
+ box-sizing:border-box;
+ position:relative;margin:0;height:clamp(144px,40dvh,415px);
+ background-size:cover;background-position:center;
+ overflow:hidden;border-radius:4px;border:1px solid #ffffff35;
+ box-shadow:0 6px 24px #0004;
+}
+#settings-menu .config-scroll .sight-panel.sight-panel #crosshair-preview-reticle {transform-origin:0 0}
+#settings-menu .config-scroll .sight-panel.sight-panel .sight-left .crosshair-preview>span {
+ left:10px;bottom:10px;
+ padding:4px 9px;
+ color:white;background:#0a131edb;
+ font-size:12px;line-height:1.65;font-weight:600;
+ border-radius:3px;
+}
+#settings-menu .sight-sample {position:absolute;width:13px;height:13px;border-radius:50%;left:15px;top:16px;box-shadow:0 1px 6px #000b,0 0 0 3px #07111cb8}
+#settings-menu .sight-warn:not([hidden]){position:absolute;bottom:52%;left:50%;transform:translateX(-50%);background:#160e08d9;color:#ffdc9d;padding:4px 8px;white-space:nowrap}
+#settings-menu .config-scroll .sight-panel.sight-panel .sight-left .sight-zoom {position:absolute;top:6px;right:8px;min-width:76px;height:36px;font-size:13px;font-weight:700;color:white;background:#08121bdb;border:1px solid #ddefff40;border-radius:3px}
+#settings-menu .config-scroll .sight-panel.sight-panel .sight-left .sight-zoom[aria-pressed=true]{color:#abebff;border-color:#72d4ffae}
+#settings-menu .config-scroll .sight-panel.sight-panel .sight-left .pano-xhair-map {right:8px;bottom:7px;gap:4px;background:#061423d9}
+#settings-menu .config-scroll .sight-panel.sight-panel .sight-left .pano-xhair-map button {height:38px;width:40px;font-size:26px;line-height:1}
+#settings-menu .sight-forms {display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:8px}
+#settings-menu .config-scroll .sight-panel.sight-panel .sight-forms .sight-preset {
+ display:flex;gap:7px;align-items:center;justify-content:center;flex-wrap:wrap;
+ padding:8px 3px;background:#c3e3ff0d;border:1px solid #deefff22;
+ color:#f4f7fa;min-width:0;font-size:13px;font-weight:500;line-height:1.2;min-height:43px;
+}
+#settings-menu .sight-preset svg {display:block;width:18px;height:18px;flex:none;color:var(--sx-accent)}
+#settings-menu .sight-title,#settings-menu .sight-actions {display:flex;justify-content:space-between;gap:7px;align-items:center}
+#settings-menu .config-scroll .sight-panel .sight-right .sight-title {margin:0 0 6px}
+#settings-menu .config-scroll .sight-panel.sight-panel .sight-title h3 {margin:0;padding:0;font-size:20px;color:#e9f5ff}
+#settings-menu .config-scroll .sight-panel .sight-right .sight-actions button {height:38px;font-size:14px;padding:2px 13px;color:#d9eafa}
+#settings-menu #crosshair-fields {display:flex;flex-flow:column;gap:0;border:0;margin:0;padding:0;width:100%}
+#settings-menu #crosshair-fields .sight-line {
+ display:grid;grid-template-columns:var(--sx-label) minmax(0,1fr) clamp(62px,5.6vw,82px);
+ align-items:center;min-height:var(--sx-height);gap:clamp(6px,1.1vw,18px);padding:1px 3px;margin:0;
+ border-top:1px solid #dcefff1c;
+}
+#settings-menu #crosshair-fields .sight-line[hidden] {display:none}
+#settings-menu #crosshair-fields .sight-label {padding:0;margin:0;min-height:34px;color:var(--sx-ink);font-size:var(--sx-type);border:0;justify-content:start;min-width:0;white-space:nowrap}
+#settings-menu #crosshair-fields .sight-number {
+ box-sizing:border-box;width:100%;min-width:0;max-width:none;margin:0;
+ border:1px solid #dbe9ff36;border-radius:3px;height:36px;
+ background:#081421aa;font-size:16px;color:#f4fbfe;text-align:center;padding:0 2px;
+ font-variant-numeric:tabular-nums;appearance:textfield;-moz-appearance:textfield;
+}
+#settings-menu #crosshair-fields .sight-number::-webkit-inner-spin-button,
+#settings-menu #crosshair-fields .sight-number::-webkit-outer-spin-button {appearance:none;margin:0}
+#settings-menu #crosshair-fields .sight-track {
+ --tint:var(--sx-accent);
+ appearance:none;display:block;width:100%;min-width:0;max-width:none;min-height:38px;height:100%;margin:0;padding:0;
+ border:0;border-radius:0;box-shadow:none;touch-action:pan-y;cursor:pointer;
+ background:linear-gradient(90deg,var(--tint) 0 var(--pct),#d7ebff38 var(--pct) 100%) center / 100% 5px no-repeat;
+}
+#settings-menu #crosshair-fields [data-adjust=red] {--tint:#ff8784}
+#settings-menu #crosshair-fields [data-adjust=green] {--tint:#68edb3}
+#settings-menu #crosshair-fields [data-adjust=blue] {--tint:#839eff}
+#settings-menu #crosshair-fields .sight-track::-webkit-slider-thumb {
+ appearance:none;box-sizing:border-box;width:18px;height:18px;
+ background:var(--tint);border-radius:50%;border:2px solid #eeffff;
+ box-shadow:0 1px 4px #0009,0 0 0 3px #0d192548;
+}
+#settings-menu #crosshair-fields .sight-track::-moz-range-thumb {width:15px;height:15px;background:var(--tint);border:2px solid white;border-radius:50%}
+#settings-menu #crosshair-fields .sight-track:active::-webkit-slider-thumb {box-shadow:0 0 0 7px #c2f1ff3a}
+#settings-menu #crosshair-fields .sight-line:focus-within .sight-number {border-color:var(--sx-accent);color:var(--sx-accent)}
+#settings-menu .sight-checks {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:5px 0;gap:4px;border-top:1px solid #dcefff1c}
+#settings-menu #crosshair-fields .sight-checks .sight-toggle {
+ display:flex;align-items:center;justify-content:flex-start;gap:9px;
+ min-height:42px;cursor:pointer;font-size:var(--sx-type);padding:1px 8px;margin:0;
+ background:#ffffff05;border:1px solid #e1f0ff13;
+}
+#settings-menu #crosshair-fields .sight-toggle:has(:checked){color:var(--sx-accent);background:#86c5ee1c;border-color:#a6dfff48}
+#settings-menu #crosshair-fields .sight-toggle input {margin:0;flex:none}
+#settings-menu .sight-palette {display:flex;gap:4px;padding:3px 0 6px}
+#settings-menu #crosshair-fields .sight-palette .sight-hue {
+ flex:1;position:relative;display:grid;place-items:center;background:transparent;
+ padding:0;min-width:0;border:none;box-shadow:none;height:44px;
+}
+#settings-menu .sight-hue:before {content:'';display:block;width:25px;height:25px;border-radius:50%;background:var(--swatch);box-shadow:0 0 0 1px #fff4}
+#settings-menu .sight-hue[aria-pressed=true]:before {box-shadow:0 0 0 3px #101923,0 0 0 5px #effaff}
+#settings-menu .config-scroll .sight-panel .sight-right #crosshair-units {margin:8px 0 6px;font-size:13px;line-height:1.5;color:#cddde5}
+#settings-menu .config-scroll .sight-panel .sight-right .crosshair-import {display:flex;gap:6px}
+#settings-menu .config-scroll .sight-panel .sight-right #crosshair-code {min-width:0;flex:1;font-size:16px;height:41px;max-width:none}
+#settings-menu #import-crosshair {min-height:41px}
+#settings-menu .config-scroll .sight-panel.sight-panel button {touch-action:manipulation}
+@media(max-width:890px){
+ #settings-menu .config-scroll .sight-panel.sight-panel {--sx-height:46px;--sx-label:64px;--sx-type:14px}
+ #settings-menu .config-scroll>.sight-panel.sight-panel:not([hidden]){grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:14px}
+ #settings-menu .config-scroll .sight-panel.sight-panel .sight-forms .sight-preset{gap:5px;padding:5px 0;flex-direction:column;height:52px;font-size:12px}
+ #settings-menu .config-scroll .sight-panel.sight-panel .sight-title h3 {font-size:16px}
+ #settings-menu .config-scroll .sight-panel.sight-panel .sight-actions button {font-size:13px;padding:2px 10px}
+ #settings-menu .config-scroll .sight-panel.sight-panel .sight-left .crosshair-preview>span {display:none}
+}
+@media(max-width:669px) and (orientation:portrait),(max-width:579px),(max-height:293px){
+ #settings-menu .config-scroll:has(>.sight-panel:not([hidden])){scroll-padding-top:min(35dvh,277px)}
+ #settings-menu .config-scroll>.sight-panel.sight-panel:not([hidden]) {grid-template-columns:100%;gap:8px}
+ #settings-menu .config-scroll .sight-panel.sight-panel .sight-left .crosshair-preview {height:clamp(124px,22dvh,215px)}
+ #settings-menu .sight-left {top:0;background:#121b23;box-shadow:0 6px 9px #05101f62}
+ #settings-menu .config-scroll .sight-panel.sight-panel .sight-forms .sight-preset {height:45px;flex-direction:row;font-size:12px}
+ #settings-menu .sight-preset svg{width:15px;height:15px}
+ #settings-menu .config-scroll .sight-panel.sight-panel .sight-left:has(.sight-forms) {padding-bottom:2px}
+}
+@media(max-height:489px) and (orientation:landscape) and (min-width:580px) {
+ #settings-menu .config-scroll .sight-panel.sight-panel {--sx-height:43px}
+ #settings-menu .config-scroll .sight-panel.sight-panel .sight-left .crosshair-preview {height:clamp(119px,calc(100dvh - 147px),292px)}
+ #settings-menu .config-scroll .sight-panel.sight-panel .sight-title h3 {font-size:16px}
+ #settings-menu .config-scroll .sight-panel.sight-panel .sight-left {top:6px}
+ #settings-menu .config-scroll .sight-panel.sight-panel .sight-title {margin-bottom:3px}
+ #settings-menu .sight-forms {margin-top:5px}
+}
+@media(max-height:420px) and (max-width:579px),(max-height:293px) {
+ #settings-menu .config-scroll .sight-panel.sight-panel .sight-left{position:static}
+}
+
+#settings-menu .sight-panel.sight-panel .sight-preset span {display:block;white-space:nowrap;letter-spacing:0;font-weight:600;line-height:1.2}
+#settings-menu .sight-panel .sight-forms .sight-preset:active {background:#99eaff36}
+#settings-menu .config-scroll .sight-panel .sight-number{line-height:1.15}
+@media (max-width:1030px){
+ #settings-menu .config-scroll .sight-panel .sight-left .sight-forms button.sight-preset {display:flex;flex-flow:column nowrap;align-items:center;justify-content:center;gap:4px;min-height:48px;height:48px;font-size:12px;line-height:1.1;padding:2px}
+}
+@media (max-width:361px) and (orientation:portrait),(max-height:615px) and (orientation:portrait){
+ #settings-menu .config-scroll .sight-panel .sight-left .crosshair-preview {height:120px}
+}
+@media (max-width:679px) and (min-width:580px) and (orientation:landscape) {
+ #settings-menu .config-scroll .sight-panel.sight-panel .sight-left .pano-xhair-map {gap:1px}
+ #settings-menu .config-scroll .sight-panel.sight-panel .sight-left .pano-xhair-map button {width:36px;height:36px}
+ #settings-menu .sight-panel .sight-checks .sight-toggle{font-size:13px}
+}

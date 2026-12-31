@@ -1,0 +1,1 @@
+export * from './siege-local/toy/embedded-assets.mjs';

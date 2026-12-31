@@ -1,0 +1,28 @@
+{
+  "name": "duskrain-outbreak45",
+  "version": "1.0.0",
+  "description": "DUSKRAIN · 网页生化危机---最后45秒，12 张地图的独立变异模式",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^22.12.0 || >=24.0.0"
+  },
+  "scripts": {
+    "start": "node tools/serve.cjs",
+    "build": "node tools/build.mjs",
+    "preview": "node tools/serve.cjs --dist",
+    "verify": "node tools/verify.mjs game",
+    "verify:build": "node tools/verify.mjs dist",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tools/browser/check.mjs dist .qa/maps direct && node tools/browser/safety-test.mjs dist .qa/safety"
+  },
+  "dependencies": {
+    "csgo-sharecode": "7.0.1",
+    "fzstd": "0.1.1",
+    "three": "0.185.1"
+  },
+  "devDependencies": {
+    "playwright-core": "1.59.1",
+    "vite": "8.2.2"
+  }
+}

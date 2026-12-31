@@ -1,0 +1,73 @@
+/* Shared by match pause and lobby, including the native App webview. */
+#settings-menu .thumb-top{padding:9px 0 7px;display:grid;gap:8px;text-align:left}
+#settings-menu .thumb-title,#settings-menu .thumb-open{display:flex;align-items:center;justify-content:space-between;gap:8px}
+body #settings-menu .config-card .config-scroll .thumb-title>h3{padding:0;margin:0;color:#eef7ff;font-size:clamp(17px,1.4vw,23px)}
+#settings-menu .thumb-styles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#settings-menu .thumb-read{font-size:clamp(12px,.97vw,15px);color:#c1d8e8}
+body #settings-menu .config-card .thumb-top button{touch-action:manipulation;line-height:1.36;min-height:42px;border-radius:3px;font-size:14px;min-width:0;padding:6px 13px;background:#0a131c82;border:1px solid #c4e4fa42;color:#d5e4ed}
+body #settings-menu .config-card .thumb-top [data-undo-style]{padding-block:4px;font-size:13px}
+body #settings-menu .config-card .thumb-top [data-undo-style]:disabled{opacity:.5}
+body #settings-menu .config-card .thumb-top .thumb-layout{color:#e1f6ff;border-color:#94d2ef94;background:#41667d55;font-weight:600;white-space:nowrap}
+body #settings-menu .config-card .thumb-styles button{display:flex;align-items:center;justify-content:space-between;position:relative;text-align:left;gap:5px;min-height:54px}
+body #settings-menu .config-card .thumb-styles [aria-pressed=true]{color:#addefb;border-color:#80dcff;background:#3a789634;box-shadow:inset 0 -2px 0 #88deff}
+#settings-menu .thumb-styles span{display:flex;align-items:center;gap:10px}
+#settings-menu .thumb-styles b{font-weight:650;font-size:clamp(15px,1.2vw,20px)}
+#settings-menu .thumb-styles em{font-weight:500;color:#b9cedb;font-style:normal;white-space:nowrap}
+#settings-menu .thumb-styles i{font-style:normal;opacity:0}
+#settings-menu .thumb-styles [aria-pressed=true] i{opacity:1;color:#8fdbff;font-weight:800}
+#settings-menu .thumb-help {border-block:1px solid #d1eeff29;text-align:left;margin-block:4px}
+#settings-menu .thumb-help>summary{cursor:pointer;line-height:1.5;font-size:14px;padding:12px 8px;min-height:44px;color:#adddf4}
+#settings-menu .thumb-help p {line-height:1.65;font-size:14px}
+#settings-menu [data-panel=touch] .thumb-range {text-align:left}
+#settings-menu .config-card .config-scroll [data-panel=touch] .thumb-range output{min-width:4ch;text-align:right;margin-left:0;width:4.6ch;font-size:14px;color:#c6edff;font-variant-numeric:tabular-nums}
+#settings-menu .config-card .config-scroll [data-panel=touch] .thumb-range input[type=range]{
+ height:38px;min-width:0;flex:none;width:53%;margin:0 0 0 auto;box-shadow:none;
+ appearance:none;-webkit-appearance:none;background:none;border:0;cursor:pointer;touch-action:pan-y;padding:0
+}
+.thumb-range input::-webkit-slider-runnable-track{height:5px;background:linear-gradient(to right,#96dfff 0 var(--position),#e8efff33 var(--position) 100%);border-radius:3px}
+.thumb-range input::-moz-range-track{height:5px;background:#e8efff33;border-radius:3px}
+.thumb-range input::-moz-range-progress{background:#96dfff;height:5px}
+.thumb-range input::-webkit-slider-thumb{-webkit-appearance:none;height:19px;width:19px;border-radius:100%;margin-top:-7px;background:#92dbff;border:2px solid #edfbff;box-shadow:0 1px 6px #0007}
+.thumb-range input:active::-webkit-slider-thumb{box-shadow:0 0 0 6px #84d5ff40;background:#fff}
+@media(max-width:795px),(pointer:coarse),(max-height:580px){
+ body #settings-menu .config-card .config-scroll [data-panel=touch] .config-row{min-height:48px;gap:6px;padding:3px 6px;font-size:14px}
+ body #settings-menu .config-card .config-scroll [data-panel=touch] .config-row select{min-height:39px;font-size:14px}
+ body #settings-menu .config-card .config-scroll [data-panel=touch] input[type=checkbox]{width:22px;height:22px}
+ body #settings-menu .config-card .thumb-styles button{min-height:46px;padding:6px 9px}
+ #settings-menu .thumb-styles em{font-size:13px}
+ #settings-menu .thumb-styles{gap:6px}
+}
+@media(max-width:570px){
+ #settings-menu .thumb-styles span{display:grid;gap:2px}
+ #settings-menu .thumb-styles i{position:absolute;top:6px;right:8px;font-size:12px}
+ #settings-menu .thumb-styles em{font-size:12px}
+ #settings-menu .thumb-top{gap:9px}
+ body #settings-menu .config-card .thumb-top button{padding:5px 9px;font-size:13px}
+ body #settings-menu .config-card .config-scroll [data-panel=touch] .config-row select{width:56%;min-width:0;font-size:13px;padding-inline:6px}
+ body #settings-menu .config-card .config-scroll [data-panel=touch] .thumb-range input[type=range]{width:49%}
+ body #settings-menu .config-card .config-scroll [data-panel=touch] .thumb-range output{font-size:13px}
+}
+@media(max-width:348px){
+ body #settings-menu .config-card .config-scroll [data-panel=touch] .config-row{padding-inline:2px;font-size:13px}
+ body #settings-menu .config-card .config-scroll [data-panel=touch] .thumb-range input[type=range]{width:44%}
+ #settings-menu .thumb-read{font-size:11px}
+}
+@media(orientation:landscape) and (max-height:490px){
+ #settings-menu .thumb-top {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px 10px}
+ #settings-menu .thumb-title{grid-row:1;grid-column:1;justify-content:flex-start;gap:17px}
+ #settings-menu .thumb-open{display:contents}
+ #settings-menu .thumb-styles{grid-row:2;grid-column:1}
+ #settings-menu .thumb-open .thumb-layout{grid-row:2;grid-column:2}
+ #settings-menu .thumb-read{grid-row:1;grid-column:2;text-align:right}
+ #settings-menu .thumb-styles span{gap:5px}
+ #settings-menu .thumb-styles em{font-size:12px}
+ body #settings-menu .config-card .thumb-top button{min-height:40px;font-size:13px;padding:5px 8px}
+ body #settings-menu .config-card .thumb-top .thumb-styles button{min-height:43px}
+ body #settings-menu .config-card .config-scroll [data-panel=touch] .config-row{min-height:43px;padding-block:1px}
+}
+@media(orientation:landscape) and (max-height:490px) and (max-width:655px){
+ #settings-menu .thumb-styles i{display:none}
+ #settings-menu .thumb-styles span{display:grid;gap:1px}
+ #settings-menu .thumb-styles b{font-size:13px}
+ #settings-menu .thumb-read{font-size:11px}
+}

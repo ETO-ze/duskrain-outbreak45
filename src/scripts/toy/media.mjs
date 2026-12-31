@@ -1,0 +1,1 @@
+export {digest} from './siege-local/toy/embedded-digest.mjs';

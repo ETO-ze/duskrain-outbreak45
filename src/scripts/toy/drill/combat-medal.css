@@ -1,0 +1,75 @@
+.drill.park .park-frag{
+  --metal:#bdeaff;--spread:1;
+  position:absolute;z-index:4;top:76%;left:50%;pointer-events:none;
+  transform:translate(-50%,-50%);font-size:clamp(13px,2.02vmin,28px);
+  white-space:pre;text-align:center;line-height:1.16;
+  text-shadow:0 2px 3px #03101d,1px 0 2px #05121c;
+  color:var(--metal);width:max-content;max-width:68vw
+}
+.park .park-frag[data-medal=tag]{--metal:#ff9964}
+.park .park-frag:is([data-medal=head],[data-medal=mother],[data-medal=first]){--metal:#ffd16e}
+.park .park-frag[data-medal=finish]{--metal:#fff3af}
+.park .park-frag.combo{--metal:#ffbe54}
+.park .park-frag .medal-art{
+  display:block;width:12.5em;height:4.1em;margin:0 auto -.12em;
+  overflow:visible;filter:drop-shadow(0 .11em .11em #030812eb)
+}
+.park .medal-wings{transform:scaleX(var(--spread))}
+.park .park-frag b{
+  position:relative;display:block;min-width:10.3em;padding:.17em 1.52em .19em;
+  font-weight:900;letter-spacing:.052em;font-style:italic;font-size:1.12em;
+  background:linear-gradient(90deg,transparent,#061527ed 19%,#0c1b28fa 50%,#061527ed 81%,transparent)
+}
+.park .park-frag b:before,.park .park-frag b:after{
+  content:"";position:absolute;inset:0 4% auto;height:1px;
+  background:linear-gradient(90deg,transparent,currentColor 32%,#fffce9 50%,currentColor 68%,transparent)
+}
+.park .park-frag b:after{top:auto;bottom:0;opacity:.62}
+.park .park-frag small{
+  display:block;color:#f3fbff;font-size:.73em;letter-spacing:.075em;line-height:1.55;
+  text-shadow:0 1px 2px #030912,0 -1px 2px #030912,1px 0 2px #030912,-1px 0 2px #030912;
+  font-weight:800;background:linear-gradient(90deg,transparent,#030b1396 40% 60%,transparent)
+}
+.park .bio-log .feed-symbol{display:flex;align-items:center;gap:.38em;color:#f4f8ff}
+.park .feed-symbol img{width:3em;height:1.23em;object-fit:contain;filter:brightness(0) invert(1)}
+.park .feed-symbol svg{width:1.4em;height:1.4em}
+.park .bio-log .frag-critical .feed-symbol{color:#ffda80}
+.park .bio-log .feed-bonus{font-weight:900;color:#ffd674}
+.park .bio-log .feed-face{width:1.63em;height:1.52em;object-fit:cover;object-position:50% 16%;margin:-.15em -.5em -.15em -.27em}
+.park .hud:has(.bio-evolve:not([hidden])) .park-frag{top:80%}
+.drill.park.intermission .park-frag,.drill.park.awaiting .park-frag{display:none}
+@media (max-height:560px), (max-width:650px){
+  .drill.park .park-frag{top:75%;font-size:clamp(12px,2.7vmin,16px)}
+  .drill.park .park-frag .medal-art{width:9.4em;height:3.08em}
+  .park .park-frag b{padding:.13em 1.2em;font-size:1.04em}
+  .drill.park .bio-log div{gap:.45em}
+  .drill.park .bio-log .feed-face{display:none}
+  .drill.park .bio-log .feed-symbol img{width:2.3em}
+  .drill.park .hud:has(.bio-evolve:not([hidden])) .park-frag{top:78%}
+  .drill.park.touch:not(.observing) .park-frag{top:63%;font-size:12px}
+  .drill.park.touch:not(.observing) .park-frag small{display:none}
+  .drill.park.touch:not(.observing) .hud:has(:is(.bio-evolve,.bio-focus):not([hidden])) .park-frag{
+    top:33%;left:31%;font-size:11px
+  }
+}
+@media (max-height:385px){
+  .drill.park .park-frag small{display:none}
+  .drill.park .park-frag .medal-art{height:2.67em}
+}
+@media (max-width:560px) and (orientation:portrait){
+  .drill.park .park-frag{top:64%;font-size:14px}
+  .drill.park.touch:not(.observing) .hud:has(:is(.bio-evolve,.bio-focus):not([hidden])) .park-frag{
+    left:50%;top:29%
+  }
+  .drill.park .bio-log .feed-symbol img,.drill.park .bio-log .feed-bonus{display:none}
+}
+@media (min-height:561px) and (orientation:landscape){
+  .drill.park.touch:not(.observing) .park-frag{top:67%}
+  .drill.park.touch:not(.observing) .hud:has(:is(.bio-evolve,.bio-focus):not([hidden])) .park-frag{top:32%;left:33%}
+}
+@media (max-height:350px){
+  .drill.park.touch:not(.observing) .park-frag{top:61%;font-size:11px}
+  .drill.park.touch:not(.observing) .hud:has(:is(.bio-evolve,.bio-focus):not([hidden])) .park-frag{
+    top:28%;left:33%
+  }
+}

@@ -1,0 +1,1 @@
+export const bundled=false,bundledEntry=async()=>null,bundledManifest=async()=>null,remoteAsset=value=>new URL(value,document.baseURI);

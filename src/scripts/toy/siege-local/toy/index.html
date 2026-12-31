@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN" data-toy-windowed="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c101b">
+<meta name="referrer" content="no-referrer">
+<title>网页生化危机---最后45秒</title>
+<link rel="stylesheet" href="./menu.css">
+<script src="./assets/start.js"></script>
+<script type="module" src="./menu.js"></script>
+</head>
+<body>
+<div id="theatre" aria-hidden="true"></div>
+<main id="arena">
+  <p id="boot" role="status">正在准备变异战场…</p>
+  <header>
+    <div class="logo"><svg viewBox="0 0 38 38" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M19 1 35 10v18l-16 9L3 28V10Zm0 3L6 11.5v15L19 34l13-7.5v-15Z"/><path stroke="currentColor" stroke-width="3.2" d="m13 13-2 10m9-14-4 20m11-16-2 10"/></svg>DUSKRAIN</div>
+    <h1>网页生化危机</h1>
+    <div class="nav">
+      <button id="about" aria-label="玩法与操作"><b>?</b><span>玩法说明</span></button>
+      <button id="fullscreen" aria-label="进入全屏" title="全屏"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+    </div>
+  </header>
+  <div class="board">
+    <section class="start-panel" aria-label="对局设置">
+      <div class="hero"><img width="1536" height="864" src="./assets/keyart.webp" alt="最后45秒" draggable="false" fetchpriority="high"></div>
+      <div class="controls">
+        <div class="cap"><h2>对局规则</h2><small id="people"></small></div>
+        <div class="rules" role="group" aria-label="对局规则"></div>
+        <p id="brief" aria-live="polite"></p>
+        <div class="options">
+          <label>阵营<select id="role"><option value="random">随机</option><option value="human">人类</option><option value="mother">母体</option></select></label>
+          <label>变异体<select id="strain"><option value="rush">疾风体</option><option value="guard">铁甲体</option><option value="mist">魅影</option><option value="howl">咆哮体</option><option value="spore">缠绕体</option></select></label>
+          <label>队服<select id="side"><option value="T">凤凰</option><option value="CT">特勤</option></select></label>
+        </div>
+      </div>
+    </section>
+    <section class="maps" aria-labelledby="where">
+      <div class="cap"><h2 id="where">选择地图</h2><button id="shuffle" title="随机换一张地图"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h2q4 0 8 6t8 6h2m-4-4 4 4-4 4M2 18h2q2 0 5-3m6-6q2-3 5-3h2m-4-4 4 4-4 4"/></svg>随机换图</button></div>
+      <div class="grid" role="group" aria-label="地图列表"></div>
+      <div class="intel" aria-live="polite">
+        <h3 id="title"></h3><p id="intel"></p>
+      </div>
+    </section>
+  </div>
+  <footer>
+    <div class="mission"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22Q3 12 4 9a8 8 0 0 1 16 0Q20 13 12 22Z"/><circle cx="12" cy="9" r="2.8"/></svg><strong id="location"></strong><i></i><span id="mode"></span></div>
+    <button id="setup">准备室</button>
+    <button id="play">开始游戏 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-7-8 8 8-8 8"/></svg></button>
+  </footer>
+</main>
+<section id="guide" class="veil" role="dialog" aria-labelledby="how" aria-modal="true" hidden>
+  <div class="sheet">
+    <div class="cap"><h2 id="how">玩法与操作</h2><button id="close" aria-label="关闭说明">×</button></div>
+    <h3>守住最后 45 秒</h3>
+    <p>DUSKRAIN 变异模式独立版。对战由你和 11 名人机参加，先赢 7 局的阵营获胜。单人跑图可自由练习。</p>
+    <p>终极变异和变异进化会在最后 45 秒进入决战。活到决战的人类可以选择近战或远程英雄，母体可以进化。经典感染中，人类坚持到倒计时结束或消灭全部感染者即可取胜。</p>
+    <h3>变异体</h3>
+    <dl><dt>疾风体</dt><dd>疾驰突进，冲锋时减轻击退。</dd><dt>铁甲体</dt><dd>正面举盾，掩护同伴。</dd><dt>魅影</dt><dd>潜隐绕后，受击会显形。</dd><dt>咆哮体</dt><dd>震吼减速，牵制附近的人类。</dd><dt>缠绕体</dt><dd>发射孢子，短暂封锁枪械。</dd></dl>
+    <h3>默认操作</h3>
+    <p>键鼠用 WASD 移动、空格跳跃、左键攻击、右键副攻击、R 换弹、G 技能、E 互动、B 背包、Esc 对局菜单。播放器无法锁定鼠标时，按住 Alt 可将鼠标移回中央。触屏用左侧摇杆移动，右侧滑动转向，点按技能和攻击键。</p>
+    <p>在准备室可换装备、分配成长点数和选择跑图起点。对局菜单里可以调画质、声音及操作布局。进度单独保存在本机，不与 CS 版互通。</p>
+    <button id="ack">知道了</button>
+  </div>
+</section>
+<section id="wait" class="veil" aria-label="载入游戏" hidden>
+  <div class="panel"><small>DUSKRAIN</small><h2></h2><div class="line"></div>
+    <p id="progress" role="status"></p>
+    <div><button id="back">返回大厅</button><button id="retry" hidden>重试</button></div>
+  </div>
+</section>
+<div id="stage"></div>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>
